@@ -1,0 +1,44 @@
+$(function () {
+  $(".year").text(new Date().getFullYear());
+
+  // Highlight the current navigation link.
+  const currentPage = location.pathname.split("/").pop() || "index.html";
+  $(".nav-link").each(function () {
+    if ($(this).attr("href") === currentPage) $(this).addClass("active");
+  });
+
+  // Gallery category filter.
+  $(".filter-btn").on("click", function () {
+    const filter = $(this).data("filter");
+    $(".filter-btn").removeClass("active");
+    $(this).addClass("active");
+    $(".gallery-item").each(function () {
+      const show = filter === "all" || $(this).data("category") === filter;
+      $(this).toggle(show);
+    });
+  });
+
+  // Click a gallery image to open it larger.
+  $(".gallery-img").on("click", function () {
+    $("#modalPhoto").attr("src", $(this).attr("src"));
+    $("#photoModal").modal("show");
+  });
+
+  // Front-end demo form: opens the visitor's email app.
+  $("#contactForm").on("submit", function (event) {
+    event.preventDefault();
+    const form = this;
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const service = form.service.value;
+    const message = form.message.value.trim();
+    const subject = encodeURIComponent("Photography enquiry - " + name);
+    const body = encodeURIComponent(
+      "Name: " + name + "\nPhone: " + phone + "\nEmail: " + email +
+      "\nService: " + service + "\nMessage: " + message
+    );
+    $("#formMessage").text("Your email app will open with your enquiry. Connect a server or form service for direct website submissions.");
+    window.location.href = "mailto:hello@lankalens.lk?subject=" + subject + "&body=" + body;
+  });
+});
